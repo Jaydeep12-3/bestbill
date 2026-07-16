@@ -9,10 +9,10 @@ if ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.
     define('DB_NAME', 'bestbill');
 } else {
     // 2. InfinityFree Live Production credentials (Automatically detected!)
-    define('DB_HOST', 'sqlXXX.infinityfree.com'); // <-- CHANGE THIS to your MySQL Hostname (e.g. sql308.infinityfree.com)
+    define('DB_HOST', 'sql206.infinityfree.com'); // Live Hostname
     define('DB_USER', 'if0_42422058');           // Your InfinityFree Hosting Username
     define('DB_PASS', '9g8Zn5LCkN7gy4');          // Your InfinityFree Hosting Password
-    define('DB_NAME', 'if0_42422058_bestbill');   // <-- CHANGE THIS to your MySQL Database Name
+    define('DB_NAME', 'if0_42422058_bestbill');   // Your MySQL Database Name
 }
 
 try {
