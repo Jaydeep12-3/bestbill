@@ -5,9 +5,15 @@
   "start_url": "index.php",
   "display": "standalone",
   "background_color": "#020617",
-  "theme_color": "#10b981",
+  "theme_color": "#8b5cf6",
   "orientation": "portrait",
   "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/9720/9720935.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "https://cdn-icons-png.flaticon.com/512/9720/9720935.png",
       "sizes": "512x512",
