@@ -1,0 +1,190 @@
+/* styles.css - Custom stylesheet for animations, scrolls, print, PWA, and 3D UI overlays */
+
+/* 1. Global Reset & Fonts */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Custom Thin Scrollbar for premium feel */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1; /* slate-300 */
+    border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #334155; /* slate-700 */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #10b981; /* emerald-500 */
+}
+
+/* 3. Glassmorphism & Soft Styling */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass-panel {
+    background: rgba(15, 23, 42, 0.6);
+}
+
+/* 4. Micro-animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 5. 3D Card Styling & Perspective Definitions */
+.perspective-1000 {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.card-3d {
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 
+                0 2px 4px -1px rgba(0, 0, 0, 0.02),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), 
+                box-shadow 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    transform-style: preserve-3d;
+}
+
+.dark .card-3d {
+    background: #0f172a;
+    border: 1px solid rgba(30, 41, 59, 0.8);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15), 
+                0 2px 4px -1px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* 3D hover translations */
+.card-3d:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.dark .card-3d:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* Flat desktop mockup styled as a 3D Tablet resting on a table */
+.pos-tablet-3d {
+    transform: perspective(1000px) rotateX(12deg) rotateY(-6deg) rotateZ(1deg);
+    box-shadow: -15px 25px 45px -10px rgba(0, 0, 0, 0.55),
+                0 0 25px 2px rgba(139, 92, 246, 0.15),
+                inset 0 1px 2px rgba(255, 255, 255, 0.08);
+    border: 8px solid #1e1b4b; /* Deep Indigo bezel */
+    border-radius: 32px;
+    background: #0f172a;
+    transition: transform 0.4s cubic-bezier(0.03, 0.98, 0.52, 0.99), 
+                box-shadow 0.4s cubic-bezier(0.03, 0.98, 0.52, 0.99);
+    transform-style: preserve-3d;
+}
+
+.pos-tablet-3d:hover {
+    transform: perspective(1000px) rotateX(8deg) rotateY(-4deg) rotateZ(0deg) scale3d(1.01, 1.01, 1.01);
+    box-shadow: -20px 30px 60px -10px rgba(0, 0, 0, 0.65),
+                0 0 35px 5px rgba(139, 92, 246, 0.25);
+}
+
+/* premium 3D Floating Animations */
+@keyframes floatTablet {
+    0%, 100% { transform: perspective(1000px) rotateX(12deg) rotateY(-6deg) rotateZ(1deg) translateY(0); }
+    50% { transform: perspective(1000px) rotateX(11deg) rotateY(-5deg) rotateZ(1.2deg) translateY(-10px); }
+}
+.animate-float-tablet {
+    animation: floatTablet 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+.animate-float-card {
+    animation: floatCard 5s ease-in-out infinite;
+}
+
+/* Mobile responsive resets for 3D POS Tablet */
+@media (max-width: 1023px) {
+    .pos-tablet-3d {
+        transform: none !important;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3) !important;
+        border: 2px solid #312e81 !important; /* Indigo border */
+    }
+    .animate-float-tablet {
+        /* On mobile, float straight up/down without rotation */
+        animation: floatMobileTablet 5s ease-in-out infinite;
+    }
+    @keyframes floatMobileTablet {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+    }
+}
+
+/* 6. Print Layout for POS thermal receipt */
+@media print {
+    /* Hide everything on screen except the print receipt container */
+    body * {
+        visibility: hidden;
+    }
+    
+    #receipt-print-modal, #receipt-print-modal * {
+        visibility: visible;
+    }
+    
+    #receipt-print-modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: 80mm; /* Standard POS printer size */
+        margin: 0;
+        padding: 5mm;
+        box-shadow: none;
+        border: none;
+        background: white !important;
+        color: black !important;
+    }
+
+    /* Reset dark mode styles for printing */
+    #receipt-print-modal * {
+        background: transparent !important;
+        color: black !important;
+        border-color: #333 !important;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+}
