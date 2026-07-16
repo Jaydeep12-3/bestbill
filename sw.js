@@ -1,5 +1,5 @@
 // sw.js - Service Worker for PWA Offline Caching
-const CACHE_NAME = 'bestbill-cache-v3';
+const CACHE_NAME = 'bestbill-cache-v4';
 const ASSETS_TO_CACHE = [
     'index.php',
     'manifest.json',
