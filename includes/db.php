@@ -42,7 +42,8 @@ try {
         throw new PDOException("Database connection failed: " . $e->getMessage(), (int)$e->getCode());
     }
 }
-    
+
+try {
     // 4. Create Tables if they do not exist
     
     // Users table
