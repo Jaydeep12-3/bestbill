@@ -1,27 +1,47 @@
 <?php
 // db.php - Database connection and auto-schema initializer
 
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', 'root');
-define('DB_NAME', 'bestbill');
+if ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1' || strpos($_SERVER['HTTP_HOST'], '192.168.') === 0) {
+    // 1. Local WAMP / XAMPP Development credentials
+    define('DB_HOST', 'localhost');
+    define('DB_USER', 'root');
+    define('DB_PASS', 'root');
+    define('DB_NAME', 'bestbill');
+} else {
+    // 2. InfinityFree Live Production credentials (Automatically detected!)
+    define('DB_HOST', 'sqlXXX.infinityfree.com'); // <-- CHANGE THIS to your MySQL Hostname (e.g. sql308.infinityfree.com)
+    define('DB_USER', 'if0_42422058');           // Your InfinityFree Hosting Username
+    define('DB_PASS', '9g8Zn5LCkN7gy4');          // Your InfinityFree Hosting Password
+    define('DB_NAME', 'if0_42422058_bestbill');   // <-- CHANGE THIS to your MySQL Database Name
+}
 
 try {
-    // 1. Establish connection to MySQL server (without selecting DB first)
-    $dsn = "mysql:host=" . DB_HOST . ";charset=utf8mb4";
+    // 1. First attempt: Connect directly to the target database (recommended for live hosts)
+    $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
     $options = [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
     ];
-    
     $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
-    
-    // 2. Create database if not exists
-    $pdo->exec("CREATE DATABASE IF NOT EXISTS `" . DB_NAME . "` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-    
-    // 3. Connect specifically to the created database
-    $pdo->exec("USE `" . DB_NAME . "`");
+} catch (PDOException $e) {
+    // 2. Fallback: If connection fails, check if we are on localhost to create the DB automatically
+    if (DB_HOST === 'localhost' || DB_HOST === '127.0.0.1') {
+        try {
+            $fallback_dsn = "mysql:host=" . DB_HOST . ";charset=utf8mb4";
+            $fallback_pdo = new PDO($fallback_dsn, DB_USER, DB_PASS, $options);
+            $fallback_pdo->exec("CREATE DATABASE IF NOT EXISTS `" . DB_NAME . "` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            
+            // Re-attempt connecting directly to the database
+            $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+        } catch (PDOException $ex) {
+            throw new PDOException("Database auto-initialization failed: " . $ex->getMessage(), (int)$ex->getCode());
+        }
+    } else {
+        // On live servers, propagate the connection failure directly
+        throw new PDOException("Database connection failed: " . $e->getMessage(), (int)$e->getCode());
+    }
+}
     
     // 4. Create Tables if they do not exist
     
